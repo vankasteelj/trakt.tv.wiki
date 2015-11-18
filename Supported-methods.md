@@ -1,4 +1,6 @@
-Here is the complete list of Trakt.tv methods you can call
+(Last edit: 2015, nov 15)
+
+Here is the complete list of Trakt.tv methods you can call:
 
 ```js
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
