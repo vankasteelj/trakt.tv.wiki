@@ -1,6 +1,6 @@
 (Last edit: 2015, nov 15)
 
-Here is the complete list of Trakt.tv methods you can call:
+### Here is the complete list of Trakt.tv methods you can call:
 
 ```js
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
@@ -244,4 +244,52 @@ trakt.users.watching({username: ''})
 trakt.users.watched({username: '', type: ''})
 
 trakt.users.stats({username: ''})
+```
+
+
+***
+
+
+This help was generated using the following code:
+
+```js
+var BASEPATH = "D:";
+var _ = require('underscore'), fs = require('fs');
+var methods = require('../../node_modules/trakt.tv/methods.json');
+_.each(methods, function(content, name) {
+    var args_in_url = [], optionals = [];
+    var find_args_in_url = function() {
+        var match = methods[name].url.match(/\:\w+[\/]/g)
+        if (match !== null) {
+            for (var i = 0; i < match.length; i++) {
+                args_in_url.push(match[i].replace(/\:|\/|\~/g, ''));
+            }
+        }
+        var match = (methods[name].url + '~').match(/\:\w+[\~]/g);
+        if (match !== null) {
+            for (var i = 0; i < match.length; i++) {
+                var arg = match[i].split(':').pop().replace('~', '');
+                if (arg.indexOf('/') !== -1) return;
+                args_in_url.push(arg);
+            }
+        }
+        if (args_in_url.length === 0) {
+            _.each(methods[name].body, function (c, n) {
+                args_in_url.push(n);
+            });
+        }
+    };
+    var find_optionals = function () {
+        if (methods[name].optional.length > 0) {
+            optionals = methods[name].optional;
+        }
+    };
+    find_args_in_url();
+    find_optionals();
+    var args = args_in_url.length > 0 ? args_in_url.join(': \'\', ') + ': \'\'' : '';
+    var line = 'trakt' + name.replace(/\//g, '.') + '({' + args + '})';
+    if (optionals.length > 0) line += ' // optional: ' + optionals.join(', ');
+    line = line.replace('{}', '');
+    fs.appendFileSync(path.join(BASEPATH, 'logs.js'), '\n\n' + line);
+});
 ```
