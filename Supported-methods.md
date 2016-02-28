@@ -1,8 +1,10 @@
-(Last edit: 2015, nov 15)
+(Last edit: 2016, feb 28 - v1.3.0)
 
 ### Here is the complete list of Trakt.tv methods you can call:
 
 ```js
+
+
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.calendars.my.new_shows({start_date: '', days: ''}) // optional: start_date, days
@@ -19,11 +21,11 @@ trakt.calendars.all.premieres_shows({start_date: '', days: ''}) // optional: sta
 
 trakt.calendars.all.movies({start_date: '', days: ''}) // optional: start_date, days
 
-trakt.checkin.add({item: '', sharing: '', message: '', venue_id: '', venue_name: '', app_version: '', app_date: ''})
+trakt.checkin.add({movie: '', episode: '', sharing: '', message: '', venue_id: '', venue_name: '', app_version: '', app_date: ''})
 
 trakt.checkin.delete()
 
-trakt.comments.comment.add({item: '', comment: '', spoiler: '', review: ''})
+trakt.comments.comment.add({movie: '', show: '', season: '', episode: '', list: '', comment: '', spoiler: '', review: ''})
 
 trakt.comments.comment.get({id: ''})
 
@@ -91,11 +93,11 @@ trakt.recommendations.shows.get()
 
 trakt.recommendations.shows.hide({id: ''})
 
-trakt.scrobble.start({item: '', progress: '', app_version: '', app_date: ''})
+trakt.scrobble.start({movie: '', episode: '', progress: '', app_version: '', app_date: ''})
 
-trakt.scrobble.pause({item: '', progress: '', app_version: '', app_date: ''})
+trakt.scrobble.pause({movie: '', episode: '', progress: '', app_version: '', app_date: ''})
 
-trakt.scrobble.stop({item: '', progress: '', app_version: '', app_date: ''})
+trakt.scrobble.stop({movie: '', episode: '', progress: '', app_version: '', app_date: ''})
 
 trakt.search() // optional: type, query, id, id_type
 
@@ -175,7 +177,7 @@ trakt.sync.history.add({movies: '', shows: '', episodes: ''})
 
 trakt.sync.history.remove({movies: '', shows: '', episodes: ''})
 
-trakt.sync.ratings.get({type: ''}) // optional: rating
+trakt.sync.ratings.get({type: '', rating: ''}) // optional: rating, type
 
 trakt.sync.ratings.add({movies: '', shows: '', episodes: ''})
 
@@ -188,6 +190,8 @@ trakt.sync.watchlist.add({movies: '', shows: '', episodes: ''})
 trakt.sync.watchlist.remove({movies: '', shows: '', episodes: ''})
 
 trakt.users.settings()
+
+trakt.users.hidden() // optional: type
 
 trakt.users.requests.get()
 
@@ -235,7 +239,7 @@ trakt.users.friends({username: ''})
 
 trakt.users.history({username: '', type: ''})
 
-trakt.users.ratings({username: '', type: '', rating: ''}) // optional: rating
+trakt.users.ratings({username: '', type: '', rating: ''}) // optional: rating, type
 
 trakt.users.watchlist({username: '', type: ''})
 
