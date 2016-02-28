@@ -1,4 +1,4 @@
-Trakt.tv module can now be extended with plugins. Find the available plugins on npm, they follow: "trakt.tv-<plugin>".
+Trakt.tv module can now be extended with plugins. Find the available plugins on npm, they follow the naming convention "`trakt.tv-<plugin>`".
 
 Writing a plugin is really easy and was made to add features to trakt.tv without having to fork it, or implement code that could break into the core module.
 
