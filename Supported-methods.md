@@ -1,9 +1,8 @@
-(Last edit: 2016, feb 28 - v1.3.0)
+(Last edit: 2016, marsh 28 - v1.3.1)
 
 ### Here is the complete list of Trakt.tv methods you can call:
 
 ```js
-
 
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
 
@@ -21,21 +20,21 @@ trakt.calendars.all.premieres_shows({start_date: '', days: ''}) // optional: sta
 
 trakt.calendars.all.movies({start_date: '', days: ''}) // optional: start_date, days
 
-trakt.checkin.add({movie: '', episode: '', sharing: '', message: '', venue_id: '', venue_name: '', app_version: '', app_date: ''})
+trakt.checkin.add({movie: '', episode: '', sharing: '', message: '', venue_id: '', venue_name: '', app_version: '', app_date: ''}) // optional: movie, episode, sharing, message, venue_id, venue_name, app_version, app_date
 
 trakt.checkin.delete()
 
-trakt.comments.comment.add({movie: '', show: '', season: '', episode: '', list: '', comment: '', spoiler: '', review: ''})
+trakt.comments.comment.add({movie: '', show: '', season: '', episode: '', list: '', comment: '', spoiler: '', review: ''}) // optional: movie, show, season, episode, list, comment, spoiler, review
 
 trakt.comments.comment.get({id: ''})
 
-trakt.comments.comment.update({id: ''})
+trakt.comments.comment.update({id: '', comment: '', spoiler: '', review: ''}) // optional: comment, spoiler, review
 
 trakt.comments.comment.remove({id: ''})
 
 trakt.comments.replies.get({id: ''})
 
-trakt.comments.replies.add({id: ''})
+trakt.comments.replies.add({id: '', comment: '', spoiler: ''}) // optional: comment, spoiler
 
 trakt.comments.like.add({id: ''})
 
@@ -93,11 +92,11 @@ trakt.recommendations.shows.get()
 
 trakt.recommendations.shows.hide({id: ''})
 
-trakt.scrobble.start({movie: '', episode: '', progress: '', app_version: '', app_date: ''})
+trakt.scrobble.start({movie: '', episode: '', progress: '', app_version: '', app_date: ''}) // optional: movie, episode, progress, app_version, app_date
 
-trakt.scrobble.pause({movie: '', episode: '', progress: '', app_version: '', app_date: ''})
+trakt.scrobble.pause({movie: '', episode: '', progress: '', app_version: '', app_date: ''}) // optional: movie, episode, progress, app_version, app_date
 
-trakt.scrobble.stop({movie: '', episode: '', progress: '', app_version: '', app_date: ''})
+trakt.scrobble.stop({movie: '', episode: '', progress: '', app_version: '', app_date: ''}) // optional: movie, episode, progress, app_version, app_date
 
 trakt.search() // optional: type, query, id, id_type
 
@@ -165,29 +164,29 @@ trakt.sync.playback.remove({id: ''})
 
 trakt.sync.collection.get({type: ''})
 
-trakt.sync.collection.add({movies: '', shows: '', episodes: ''})
+trakt.sync.collection.add({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
-trakt.sync.collection.remove({movies: '', shows: '', episodes: ''})
+trakt.sync.collection.remove({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
 trakt.sync.watched({type: ''})
 
 trakt.sync.history.get({type: '', id: ''}) // optional: type, id
 
-trakt.sync.history.add({movies: '', shows: '', episodes: ''})
+trakt.sync.history.add({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
-trakt.sync.history.remove({movies: '', shows: '', episodes: ''})
+trakt.sync.history.remove({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
 trakt.sync.ratings.get({type: '', rating: ''}) // optional: rating, type
 
-trakt.sync.ratings.add({movies: '', shows: '', episodes: ''})
+trakt.sync.ratings.add({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
-trakt.sync.ratings.remove({movies: '', shows: '', episodes: ''})
+trakt.sync.ratings.remove({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
 trakt.sync.watchlist.get({type: ''})
 
-trakt.sync.watchlist.add({movies: '', shows: '', episodes: ''})
+trakt.sync.watchlist.add({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
-trakt.sync.watchlist.remove({movies: '', shows: '', episodes: ''})
+trakt.sync.watchlist.remove({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
 trakt.users.settings()
 
@@ -207,11 +206,11 @@ trakt.users.comment({username: '', comment_type: '', type: ''}) // optional: com
 
 trakt.users.lists.get({username: ''})
 
-trakt.users.lists.create({username: ''})
+trakt.users.lists.create({username: '', name: '', description: '', privacy: '', display_numbers: '', allow_comments: ''}) // optional: name, description, privacy, display_numbers, allow_comments
 
 trakt.users.list.get({username: '', id: ''})
 
-trakt.users.list.update({username: '', id: ''})
+trakt.users.list.update({username: '', id: '', name: '', description: '', privacy: '', display_numbers: '', allow_comments: ''}) // optional: name, description, privacy, display_numbers, allow_comments
 
 trakt.users.list.delete({username: '', id: ''})
 
@@ -257,9 +256,9 @@ trakt.users.stats({username: ''})
 This help was generated using the following code:
 
 ```js
-var BASEPATH = "D:";
-var _ = require('underscore'), fs = require('fs');
-var methods = require('../../node_modules/trakt.tv/methods.json');
+var BASEPATH = "D:"; // <- here goes the base path were to write "logs.js"
+var _ = require('underscore'), fs = require('fs'), path = require('path');
+var methods = require('./methods.json');
 _.each(methods, function(content, name) {
     var args_in_url = [], optionals = [];
     var find_args_in_url = function() {
@@ -277,16 +276,17 @@ _.each(methods, function(content, name) {
                 args_in_url.push(arg);
             }
         }
-        if (args_in_url.length === 0) {
-            _.each(methods[name].body, function (c, n) {
-                args_in_url.push(n);
-            });
-        }
+        _.each(methods[name].body, function (c, n) {
+            args_in_url.push(n);
+        });
     };
     var find_optionals = function () {
         if (methods[name].optional.length > 0) {
             optionals = methods[name].optional;
         }
+        _.each(methods[name].body, function (c, n) {
+            optionals.push(n);
+        });
     };
     find_args_in_url();
     find_optionals();
