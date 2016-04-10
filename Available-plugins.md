@@ -1,0 +1,2 @@
+- [trakt.tv-ondeck](https://github.com/vankasteelj/trakt.tv-ondeck): get the equivalent of "on deck to watch"
+- [trakt.tv-matcher](https://github.com/vankasteelj/trakt.tv-matcher): match a filename with trakt info
