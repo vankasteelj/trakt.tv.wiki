@@ -1,9 +1,8 @@
-(Last edit: 2016, marsh 28 - v1.3.1)
+(Last edit: 2016, april 24 - v1.4.0)
 
 ### Here is the complete list of Trakt.tv methods you can call:
 
 ```js
-
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.calendars.my.new_shows({start_date: '', days: ''}) // optional: start_date, days
@@ -66,7 +65,7 @@ trakt.movies.releases({id: '', country: ''}) // optional: country
 
 trakt.movies.translations({id: '', language: ''}) // optional: language
 
-trakt.movies.comments({id: ''})
+trakt.movies.comments({id: ''}) // optional: sort
 
 trakt.movies.people({id: ''})
 
@@ -120,7 +119,7 @@ trakt.shows.aliases({id: ''})
 
 trakt.shows.translations({id: '', language: ''}) // optional: language
 
-trakt.shows.comments({id: ''})
+trakt.shows.comments({id: ''}) // optional: sort
 
 trakt.shows.progress.collection({id: ''}) // optional: hidden, specials
 
@@ -140,7 +139,7 @@ trakt.seasons.summary({id: ''})
 
 trakt.seasons.season({id: '', season: ''})
 
-trakt.seasons.comments({id: '', season: ''})
+trakt.seasons.comments({id: '', season: ''}) // optional: sort
 
 trakt.seasons.ratings({id: '', season: ''})
 
@@ -148,7 +147,7 @@ trakt.seasons.watching({id: '', season: ''})
 
 trakt.episodes.summary({id: '', season: '', episode: ''})
 
-trakt.episodes.comments({id: '', season: '', episode: ''})
+trakt.episodes.comments({id: '', season: '', episode: ''}) // optional: sort
 
 trakt.episodes.ratings({id: '', season: '', episode: ''})
 
@@ -218,13 +217,13 @@ trakt.users.list.like.add({username: '', id: ''})
 
 trakt.users.list.like.remove({username: '', id: ''})
 
-trakt.users.list.items.get({username: '', id: ''})
+trakt.users.list.items.get({username: '', id: ''}) // optional: type
 
 trakt.users.list.items.add({username: '', id: ''})
 
 trakt.users.list.items.remove({username: '', id: ''})
 
-trakt.users.list.comments({username: '', id: ''})
+trakt.users.list.comments({username: '', id: ''}) // optional: sort
 
 trakt.users.follow.add({username: ''})
 
