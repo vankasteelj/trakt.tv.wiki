@@ -1,4 +1,4 @@
-(Last edit: 2016, april 24 - v1.4.1)
+(Last edit: 2016, sept 10 - v2.0.0)
 
 ### Here is the complete list of Trakt.tv methods you can call:
 
