@@ -3,6 +3,8 @@
 ### Here is the complete list of Trakt.tv methods you can call:
 
 ```js
+
+
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.calendars.my.new_shows({start_date: '', days: ''}) // optional: start_date, days
@@ -65,13 +67,13 @@ trakt.movies.releases({id: '', country: ''}) // optional: country
 
 trakt.movies.translations({id: '', language: ''}) // optional: language
 
-trakt.movies.comments({id: ''}) // optional: sort
+trakt.movies.comments({id: '', sort: ''}) // optional: sort
 
 trakt.movies.people({id: ''})
 
 trakt.movies.ratings({id: ''})
 
-trakt.movies.related({id: ''}) // optional: limit
+trakt.movies.related({id: '', limit: ''}) // optional: limit
 
 trakt.movies.stats({id: ''})
 
@@ -97,7 +99,9 @@ trakt.scrobble.pause({movie: '', episode: '', progress: '', app_version: '', app
 
 trakt.scrobble.stop({movie: '', episode: '', progress: '', app_version: '', app_date: ''}) // optional: movie, episode, progress, app_version, app_date
 
-trakt.search() // optional: type, query, id, id_type
+trakt.search.text({type: '', query: ''}) // optional: type
+
+trakt.search.id({id_type: '', id: '', type: ''}) // optional: type
 
 trakt.shows.trending()
 
@@ -119,17 +123,17 @@ trakt.shows.aliases({id: ''})
 
 trakt.shows.translations({id: '', language: ''}) // optional: language
 
-trakt.shows.comments({id: ''}) // optional: sort
+trakt.shows.comments({id: '', sort: ''}) // optional: sort
 
-trakt.shows.progress.collection({id: ''}) // optional: hidden, specials
+trakt.shows.progress.collection({id: '', hidden: '', specials: ''}) // optional: hidden, specials
 
-trakt.shows.progress.watched({id: ''}) // optional: hidden, specials
+trakt.shows.progress.watched({id: '', hidden: '', specials: ''}) // optional: hidden, specials
 
 trakt.shows.people({id: ''})
 
 trakt.shows.ratings({id: ''})
 
-trakt.shows.related({id: ''}) // optional: limit
+trakt.shows.related({id: '', limit: ''}) // optional: limit
 
 trakt.shows.stats({id: ''})
 
@@ -139,7 +143,7 @@ trakt.seasons.summary({id: ''})
 
 trakt.seasons.season({id: '', season: ''})
 
-trakt.seasons.comments({id: '', season: ''}) // optional: sort
+trakt.seasons.comments({id: '', season: '', sort: ''}) // optional: sort
 
 trakt.seasons.ratings({id: '', season: ''})
 
@@ -147,7 +151,7 @@ trakt.seasons.watching({id: '', season: ''})
 
 trakt.episodes.summary({id: '', season: '', episode: ''})
 
-trakt.episodes.comments({id: '', season: '', episode: ''}) // optional: sort
+trakt.episodes.comments({id: '', season: '', episode: '', sort: ''}) // optional: sort
 
 trakt.episodes.ratings({id: '', season: '', episode: ''})
 
@@ -169,7 +173,7 @@ trakt.sync.collection.remove({movies: '', shows: '', episodes: ''}) // optional:
 
 trakt.sync.watched({type: ''})
 
-trakt.sync.history.get({type: '', id: ''}) // optional: type, id
+trakt.sync.history.get({type: '', id: '', start_at: '', end_at: ''}) // optional: type, id, start_at, end_at
 
 trakt.sync.history.add({movies: '', shows: '', episodes: ''}) // optional: movies, shows, episodes
 
@@ -189,7 +193,7 @@ trakt.sync.watchlist.remove({movies: '', shows: '', episodes: ''}) // optional: 
 
 trakt.users.settings()
 
-trakt.users.hidden() // optional: type
+trakt.users.hidden({section: '', type: ''}) // optional: type
 
 trakt.users.requests.get()
 
@@ -217,13 +221,13 @@ trakt.users.list.like.add({username: '', id: ''})
 
 trakt.users.list.like.remove({username: '', id: ''})
 
-trakt.users.list.items.get({username: '', id: ''}) // optional: type
+trakt.users.list.items.get({username: '', id: '', type: ''}) // optional: type
 
 trakt.users.list.items.add({username: '', id: ''})
 
 trakt.users.list.items.remove({username: '', id: ''})
 
-trakt.users.list.comments({username: '', id: ''}) // optional: sort
+trakt.users.list.comments({username: '', id: '', sort: ''}) // optional: sort
 
 trakt.users.follow.add({username: ''})
 
@@ -235,7 +239,7 @@ trakt.users.following({username: ''})
 
 trakt.users.friends({username: ''})
 
-trakt.users.history({username: '', type: ''})
+trakt.users.history({username: '', type: '', item_id: '', start_at: '', end_at: ''}) // optional: type, item_id, start_at, end_at
 
 trakt.users.ratings({username: '', type: '', rating: ''}) // optional: rating, type
 
@@ -261,10 +265,10 @@ var methods = require('./methods.json');
 _.each(methods, function(content, name) {
     var args_in_url = [], optionals = [];
     var find_args_in_url = function() {
-        var match = methods[name].url.match(/\:\w+[\/]/g)
+        var match = methods[name].url.match(/\:\w+[\/?]/g)
         if (match !== null) {
             for (var i = 0; i < match.length; i++) {
-                args_in_url.push(match[i].replace(/\:|\/|\~/g, ''));
+                args_in_url.push(match[i].replace(/\:|\/|\?|\~/g, ''));
             }
         }
         var match = (methods[name].url + '~').match(/\:\w+[\~]/g);
@@ -279,6 +283,14 @@ _.each(methods, function(content, name) {
             args_in_url.push(n);
         });
     };
+    var find_fields = function () {
+        var match = methods[name].url.match(/(\?|\&)\w+\=/g);
+        if (match !== null) {
+            for (var i = 0; i < match.length; i++) {
+                args_in_url.push(match[i].replace(/\?|\&|=/g, ''));
+            }
+        }
+    };
     var find_optionals = function () {
         if (methods[name].optional.length > 0) {
             optionals = methods[name].optional;
@@ -288,6 +300,7 @@ _.each(methods, function(content, name) {
         });
     };
     find_args_in_url();
+    find_fields();
     find_optionals();
     var args = args_in_url.length > 0 ? args_in_url.join(': \'\', ') + ': \'\'' : '';
     var line = 'trakt' + name.replace(/\//g, '.') + '({' + args + '})';
