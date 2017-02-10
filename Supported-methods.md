@@ -1,10 +1,8 @@
-(Last edit: 2016, sept 10 - v2.0.0)
+(Last edit: 2017, feb 10 - v3.2.0)
 
 ### Here is the complete list of Trakt.tv methods you can call:
 
 ```js
-
-
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.calendars.my.new_shows({start_date: '', days: ''}) // optional: start_date, days
@@ -13,6 +11,8 @@ trakt.calendars.my.premieres_shows({start_date: '', days: ''}) // optional: star
 
 trakt.calendars.my.movies({start_date: '', days: ''}) // optional: start_date, days
 
+trakt.calendars.my.dvd({start_date: '', days: ''}) // optional: start_date, days
+
 trakt.calendars.all.shows({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.calendars.all.new_shows({start_date: '', days: ''}) // optional: start_date, days
@@ -20,6 +20,8 @@ trakt.calendars.all.new_shows({start_date: '', days: ''}) // optional: start_dat
 trakt.calendars.all.premieres_shows({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.calendars.all.movies({start_date: '', days: ''}) // optional: start_date, days
+
+trakt.calendars.all.dvd({start_date: '', days: ''}) // optional: start_date, days
 
 trakt.checkin.add({movie: '', episode: '', sharing: '', message: '', venue_id: '', venue_name: '', app_version: '', app_date: ''}) // optional: movie, episode, sharing, message, venue_id, venue_name, app_version, app_date
 
@@ -79,6 +81,8 @@ trakt.movies.stats({id: ''})
 
 trakt.movies.watching({id: ''})
 
+trakt.movies.lists({id: '', type: '', sort: ''}) // optional: type, sort
+
 trakt.people.summary({id: ''})
 
 trakt.people.movies({id: ''})
@@ -99,9 +103,9 @@ trakt.scrobble.pause({movie: '', episode: '', progress: '', app_version: '', app
 
 trakt.scrobble.stop({movie: '', episode: '', progress: '', app_version: '', app_date: ''}) // optional: movie, episode, progress, app_version, app_date
 
-trakt.search.text({type: '', query: ''}) // optional: type
+trakt.search.text({type: '', query: '', fields: ''}) // optional: type, fields
 
-trakt.search.id({id_type: '', id: '', type: ''}) // optional: type
+trakt.search.id({id_type: '', id: '', type: '', fields: ''}) // optional: type, fields
 
 trakt.shows.trending()
 
@@ -125,9 +129,9 @@ trakt.shows.translations({id: '', language: ''}) // optional: language
 
 trakt.shows.comments({id: '', sort: ''}) // optional: sort
 
-trakt.shows.progress.collection({id: '', hidden: '', specials: ''}) // optional: hidden, specials
+trakt.shows.progress.collection({id: '', hidden: '', specials: '', count_specials: ''}) // optional: hidden, specials, count_specials
 
-trakt.shows.progress.watched({id: '', hidden: '', specials: ''}) // optional: hidden, specials
+trakt.shows.progress.watched({id: '', hidden: '', specials: ''}) // optional: hidden, specials, count_specials
 
 trakt.shows.people({id: ''})
 
@@ -139,6 +143,12 @@ trakt.shows.stats({id: ''})
 
 trakt.shows.watching({id: ''})
 
+trakt.shows.next_episode({id: ''})
+
+trakt.shows.last_episode({id: ''})
+
+trakt.shows.lists({id: '', type: '', sort: ''}) // optional: type, sort
+
 trakt.seasons.summary({id: ''})
 
 trakt.seasons.season({id: '', season: ''})
@@ -148,6 +158,8 @@ trakt.seasons.comments({id: '', season: '', sort: ''}) // optional: sort
 trakt.seasons.ratings({id: '', season: ''})
 
 trakt.seasons.watching({id: '', season: ''})
+
+trakt.seasons.lists({id: '', season: '', type: '', sort: ''}) // optional: type, sort
 
 trakt.episodes.summary({id: '', season: '', episode: ''})
 
@@ -159,9 +171,11 @@ trakt.episodes.stats({id: '', season: '', episode: ''})
 
 trakt.episodes.watching({id: '', season: '', episode: ''})
 
+trakt.episodes.lists({id: '', season: '', episode: '', type: '', sort: ''}) // optional: type, sort
+
 trakt.sync.last_activities()
 
-trakt.sync.playback.get()
+trakt.sync.playback.get({type: '', limit: ''}) // optional: type, limit
 
 trakt.sync.playback.remove({id: ''})
 
