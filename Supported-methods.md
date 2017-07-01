@@ -1,6 +1,8 @@
-(Last edit: 2017, feb 10 - v3.2.0)
+(Last edit: 2017, Feb 10 - v3.2.0)
 
-### Here is the complete list of Trakt.tv methods you can call:
+Here is the complete list of Trakt.tv methods you can call. The order of methods matches the API documentation at http://docs.trakt.apiary.io/. You will probably want to look there to find the suitable endpoints for your needs.
+
+### Methods
 
 ```js
 trakt.calendars.my.shows({start_date: '', days: ''}) // optional: start_date, days
